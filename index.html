@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TaskFlow - Modern To-Do List Application">
+
+<meta name="keywords" content="todo list, task manager, productivity">
+
+<title>TaskFlow | Smart To-Do List</title>
+    
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-list-check"></i>
+                <h2>TaskFlow</h2>
+            </div>
+
+            <div class="theme-toggle">
+                <button id="themeBtn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+        
+        <!-- Calendar Section -->
+<div class="calendar-container">
+  <h2>📅 Calendar</h2>
+
+  <div class="calendar-header">
+    <button id="prevMonth">◀</button>
+    <h3 id="monthYear"></h3>
+    <button id="nextMonth">▶</button>
+  </div>
+
+  <div class="calendar">
+    <div class="weekdays">
+      <div>S</div>
+      <div>M</div>
+      <div>T</div>
+      <div>W</div>
+      <div>T</div>
+      <div>F</div>
+      <div>S</div>
+    </div>
+
+    <div id="calendarDays" class="days"></div>
+  </div>
+</div>
+</aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="header">
+
+                <div>
+                    <h1>Task Management Hub</h1>
+                    <p>Organize tasks, track progress, and boost productivity.</p>
+                </div>
+
+            </header>
+
+            <!-- Stats -->
+            <section class="stats">
+
+                <div class="card">
+                    <h3>Total Tasks</h3>
+                    <span id="totalTasks">0</span>
+                </div>
+
+                <div class="card">
+                    <h3>Active</h3>
+                    <span id="activeTasks">0</span>
+                </div>
+
+                <div class="card">
+                    <h3>Completed</h3>
+                    <span id="completedTasks">0</span>
+                </div>
+
+            </section>
+
+            <!-- Progress -->
+            <section class="progress-section">
+
+                <div class="progress-header">
+                    <h3>Task Progress</h3>
+                    <span id="progressText">0%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+
+            </section>
+
+            <!-- Search -->
+            <section class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search tasks..."
+                >
+
+            </section>
+
+            <!-- Add Task -->
+            <section class="task-form">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Enter task..."
+                >
+
+                <select id="priority">
+                    <option value="High">🔴 High</option>
+                    <option value="Medium">🟡 Medium</option>
+                    <option value="Low">🟢 Low</option>
+                </select>
+
+                <label for="dueDate" class="sr-only">Due Date</label>
+                 <input type="date" id="dueDate">
+                <button id="addTaskBtn" aria-label="Add Task">
+               <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                  Add Task
+                </button>
+            </section>
+
+            <!-- Filters -->
+            <section class="filters">
+
+                <button class="filter-btn active" data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-btn" data-filter="active">
+                    Active
+                </button>
+
+                <button class="filter-btn" data-filter="completed">
+                    Completed
+                </button>
+
+            </section>
+
+            <!-- Task List -->
+            <section>
+
+                <div id="taskList" class="task-list">
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Toast -->
+    <div id="toast"></div>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
